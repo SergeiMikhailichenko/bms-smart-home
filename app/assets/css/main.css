@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-video {
+    display: none;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+@theme {
+  --color-bg-main: #181916;
+  --color-bg-deep: #111210;
+  --color-card: #22231f;
+  --color-text: #f2f0e9;
+  --color-text-muted: #aaa99f;
+  --color-accent: #b79a67;
+  --color-border: #34352f;
+}
