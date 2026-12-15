@@ -21,7 +21,7 @@ useSeoMeta({
 </script>
 
 <template>
-  <main>
+  <div>
     <HeroSection />
     <IntroSection />
     <SolutionsSection />
@@ -31,6 +31,6 @@ useSeoMeta({
     <VendorsSection />
     <ProjectsSection />
     <ContactSection />
-  </main>
+  </div>
 
 </template>

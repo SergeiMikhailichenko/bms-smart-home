@@ -33,10 +33,7 @@ const projects: Project[] = [
     gallery: [
       '/images/projects/residence-1.jpeg',
       '/images/projects/residence-2.jpg',
-      '/images/projects/residence-3.jpg',
-      '/images/projects/residence-3.jpg',
-      '/images/projects/residence-3.jpg',
-      '/images/projects/residence-3.jpg',
+      '/images/projects/residence-3.jpeg',
     ],
     size: 'large',
   },
@@ -49,7 +46,7 @@ const projects: Project[] = [
       'Продуманное управление световыми сценариями и климатом в современном жилом пространстве.',
     systems: ['Световые сценарии', 'Климат', 'Управление шторами'],
     image: '/images/projects/residence-2.jpg',
-    gallery: ['/images/projects/apartment.jpg'],
+    gallery: ['/images/projects/residence-2.jpg'],
     size: 'small',
   },
   {
@@ -61,21 +58,20 @@ const projects: Project[] = [
       'Интеграция инженерных систем и создание единого интерфейса управления домом.',
     systems: ['Освещение', 'Отопление', 'Вентиляция', 'Безопасность'],
     image: '/images/projects/residence-3.jpeg',
-    gallery: ['/images/projects/country-house.jpg'],
+    gallery: ['/images/projects/residence-3.jpeg'],
     size: 'small',
   },
 ]
 
 const selectedProject = ref<Project | null>(null)
+useDialogAccessibility(computed(() => !!selectedProject.value), '#project-dialog')
 
 function openProject(project: Project) {
   selectedProject.value = project
-  document.body.style.overflow = 'hidden'
 }
 
 function closeProject() {
   selectedProject.value = null
-  document.body.style.overflow = ''
 }
 
 function handleKeydown(event: KeyboardEvent) {
@@ -91,8 +87,7 @@ if (import.meta.client) {
 onUnmounted(() => {
   if (import.meta.client) {
     window.removeEventListener('keydown', handleKeydown)
-    document.body.style.overflow = ''
-  }
+    }
 })
 </script>
 
@@ -210,8 +205,10 @@ onUnmounted(() => {
         <div
           v-if="selectedProject"
           class="fixed inset-0 z-[100] overflow-y-auto bg-bg-deep p-5 backdrop-blur-md sm:p-10"
+          id="project-dialog"
           role="dialog"
           aria-modal="true"
+          aria-label="Просмотр проекта"
           @click.self="closeProject"
         >
           <button

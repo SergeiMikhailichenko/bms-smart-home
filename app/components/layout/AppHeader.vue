@@ -1,130 +1,43 @@
-
 <script setup lang="ts">
-const { isVisible } = useScrollDirection()
-
 const isMenuOpen = ref(false)
-
 const navigation = [
   { label: 'Главная', href: '#home' },
+  { label: 'Решения', href: '#solutions' },
   { label: 'О компании', href: '#about' },
-  { label: 'Услуги', href: '#services' },
+  { label: 'Этапы', href: '#process' },
   { label: 'Сертификаты', href: '#certificates' },
   { label: 'Проекты', href: '#projects' },
   { label: 'Контакты', href: '#contacts' },
 ]
-
-// Закрываем мобильное меню
-const closeMenu = () => {
-  isMenuOpen.value = false
-}
-
-// Блокировка прокрутки страницы
-watch(isMenuOpen, (isOpen) => {
-  document.body.style.overflow = isOpen ? 'hidden' : ''
-})
-
-// Закрытие по Escape
-const handleEscape = (event: KeyboardEvent) => {
-  if (event.key === 'Escape') {
+const menuButton = ref<HTMLButtonElement | null>(null)
+function closeMenu() { isMenuOpen.value = false }
+function handleEscape(event: KeyboardEvent) {
+  if (event.key === 'Escape' && isMenuOpen.value) {
     closeMenu()
+    menuButton.value?.focus()
   }
 }
-
-onMounted(() => {
-  window.addEventListener('keydown', handleEscape)
-})
-
-onUnmounted(() => {
-  window.removeEventListener('keydown', handleEscape)
-  document.body.style.overflow = ''
-})
+onMounted(() => window.addEventListener('keydown', handleEscape))
+onUnmounted(() => window.removeEventListener('keydown', handleEscape))
 </script>
 
 <template>
-  <header
-    class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-bg-main/90 backdrop-blur-md transition-transform duration-300"
-    :class="isVisible ? 'translate-y-0' : '-translate-y-full'"
-  >
-    <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
-
-      <!-- Logo -->
-      <a
-        href="#home"
-        class="text-2xl font-bold text-text"
-        @click="closeMenu"
-      >
-        BMS<span class="text-accent">.</span>
-      </a>
-
-      <!-- Desktop navigation -->
-      <nav class="hidden items-center gap-8 md:flex">
-        <a
-          v-for="item in navigation"
-          :key="item.href"
-          :href="item.href"
-          class="text-sm text-slate-300 transition hover:text-accent"
-        >
-          {{ item.label }}
-        </a>
+  <header class="site-header fixed inset-x-0 top-0 z-50 border-b border-border bg-bg-main/95 text-text backdrop-blur-md">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-5 px-5 lg:h-20 lg:px-8">
+      <a href="#home" class="shrink-0 text-2xl font-bold" aria-label="BMS, главная" @click="closeMenu">BMS<span class="text-accent">.</span></a>
+      <nav aria-label="Основная навигация" class="hidden items-center gap-5 lg:flex xl:gap-8">
+        <a v-for="item in navigation" :key="item.href" :href="item.href" class="py-3 text-sm text-text-muted transition-colors hover:text-accent">{{ item.label }}</a>
       </nav>
-
-      <!-- Contact button -->
-      <a
-        href="tel:+79999999999"
-        $class="hidden rounded-lg bg-emerald-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400 md:inline-flex"
-        class="hidden rounded-md bg-accent px-6 py-3 text-sm font-medium text-bg transition-colors hover:bg-[#c5aa7d] md:inline-flex"
-        >
-        +7 (999) 999-99-99
-      </a>
-
-      <!-- Mobile menu button -->
-      <button
-        type="button"
-        class="flex h-10 w-10 items-center justify-center text-2xl text-text md:hidden"
-        :aria-expanded="isMenuOpen"
-        aria-controls="mobile-navigation"
-        :aria-label="isMenuOpen ? 'Закрыть меню' : 'Открыть меню'"
-        @click="isMenuOpen = !isMenuOpen"
-      >
-        <span v-if="!isMenuOpen">☰</span>
-        <span v-else>✕</span>
+      <a href="#contacts" class="hidden rounded-md bg-accent px-5 py-3 text-sm font-semibold text-bg-deep transition-colors hover:bg-[#c5aa7d] lg:inline-flex">Обсудить проект</a>
+      <button ref="menuButton" type="button" class="flex h-11 w-11 items-center justify-center rounded-md border border-border lg:hidden" :aria-expanded="isMenuOpen" aria-controls="mobile-navigation" :aria-label="isMenuOpen ? 'Закрыть меню' : 'Открыть меню'" @click="isMenuOpen = !isMenuOpen">
+        <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path v-if="isMenuOpen" d="M6 6l12 12M18 6 6 18" />
+          <path v-else d="M3 6h18M3 12h18M3 18h18" />
+        </svg>
       </button>
     </div>
-
-    <!-- Mobile navigation -->
-    <Transition
-      enter-active-class="transition duration-300 ease-out"
-      enter-from-class="opacity-0 -translate-y-3"
-      enter-to-class="opacity-100 translate-y-0"
-      leave-active-class="transition duration-200 ease-in"
-      leave-from-class="opacity-100 translate-y-0"
-      leave-to-class="opacity-0 -translate-y-3"
-    >
-      <div
-        v-if="isMenuOpen"
-        id="mobile-navigation"
-        class="border-t border-border bg-bg-deep px-6 py-8 md:hidden"
-      >
-        <nav class="flex flex-col gap-6">
-          <a
-            v-for="item in navigation"
-            :key="item.href"
-            :href="item.href"
-            class="text-lg text-text-muted transition hover:text-accent"
-            @click="closeMenu"
-          >
-            {{ item.label }}
-          </a>
-
-          <a
-            href="tel:+79999999999"
-            class="mt-2 rounded-md border border-border px-6 py-3 text-center font-medium text-text transition-colors hover:bg-card"
-            @click="closeMenu"
-          >
-            +7 (999) 999-99-99
-          </a>
-        </nav>
-      </div>
-    </Transition>
+    <nav v-show="isMenuOpen" id="mobile-navigation" aria-label="Мобильная навигация" class="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-bg-deep px-5 py-3 lg:hidden">
+      <a v-for="item in navigation" :key="item.href" :href="item.href" class="block border-b border-border py-3 text-base text-text" @click="closeMenu">{{ item.label }}</a>
+    </nav>
   </header>
 </template>

@@ -28,54 +28,7 @@ const certificates: Certificate[] = [
     year: '2023',
     image: '/images/certificates/certificate-3.jpg',
   },
-  {
-    title: 'Сертификат соответствия',
-    organization: 'Профессиональная подготовка',
-    year: '2022',
-    image: '/images/certificates/certificate-4.jpg',
-  },
-  {
-    title: 'Сертификат соответствия',
-    organization: 'Профессиональная подготовка',
-    year: '2022',
-    image: '/images/certificates/certificate-4.jpg',
-  },
-  {
-    title: 'Сертификат соответствия',
-    organization: 'Профессиональная подготовка',
-    year: '2022',
-    image: '/images/certificates/certificate-4.jpg',
-  },
-  {
-    title: 'Сертификат соответствия',
-    organization: 'Профессиональная подготовка',
-    year: '2022',
-    image: '/images/certificates/certificate-4.jpg',
-  },
-  {
-    title: 'Сертификат соответствия',
-    organization: 'Профессиональная подготовка',
-    year: '2022',
-    image: '/images/certificates/certificate-4.jpg',
-  },
-  {
-    title: 'Сертификат соответствия',
-    organization: 'Профессиональная подготовка',
-    year: '2022',
-    image: '/images/certificates/certificate-4.jpg',
-  },
-  {
-    title: 'Сертификат соответствия',
-    organization: 'Профессиональная подготовка',
-    year: '2022',
-    image: '/images/certificates/certificate-4.jpg',
-  },
-  {
-    title: 'Сертификат соответствия',
-    organization: 'Профессиональная подготовка',
-    year: '2022',
-    image: '/images/certificates/certificate-4.jpg',
-  },
+
 ]
 
 const carousel = ref<HTMLElement | null>(null)
@@ -84,6 +37,7 @@ const canPrev = ref(false)
 const canNext = ref(true)
 
 const selectedCertificate = ref<Certificate | null>(null)
+useDialogAccessibility(computed(() => !!selectedCertificate.value), '#certificate-dialog')
 
 function updateCarouselState() {
   const element = carousel.value
@@ -136,19 +90,17 @@ function scrollCarousel(direction: number) {
 
   element.scrollTo({
     left,
-    behavior: 'smooth',
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
   })
 }
 
 // Lightbox
 function openCertificate(certificate: Certificate) {
   selectedCertificate.value = certificate
-  document.body.style.overflow = 'hidden'
 }
 
 function closeCertificate() {
   selectedCertificate.value = null
-  document.body.style.overflow = ''
 }
 
 function handleKeydown(event: KeyboardEvent) {
@@ -160,11 +112,12 @@ function handleKeydown(event: KeyboardEvent) {
 onMounted(() => {
   updateCarouselState()
   window.addEventListener('keydown', handleKeydown)
+  window.addEventListener('resize', updateCarouselState)
 })
 
 onUnmounted(() => {
   window.removeEventListener('keydown', handleKeydown)
-  document.body.style.overflow = ''
+  window.removeEventListener('resize', updateCarouselState)
 })
 </script>
 
@@ -201,7 +154,7 @@ onUnmounted(() => {
           </p>
 
           <!-- Navigation -->
-          <div class="hidden shrink-0 gap-2 sm:flex">
+          <div class="flex shrink-0 gap-2">
             <button
               type="button"
               aria-label="Предыдущий сертификат"
@@ -366,6 +319,7 @@ onUnmounted(() => {
         <div
           v-if="selectedCertificate"
           class="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-5 backdrop-blur-md sm:p-10"
+          id="certificate-dialog"
           role="dialog"
           aria-modal="true"
           aria-label="Просмотр сертификата"

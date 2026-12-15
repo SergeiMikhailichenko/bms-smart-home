@@ -55,56 +55,6 @@ const socialLinks = [
         </div>
       </div>
 
-      <!-- Contacts -->
-      <div
-        class="grid grid-cols-1 gap-10 border-b border-border py-12 sm:grid-cols-2 lg:grid-cols-3 lg:py-14"
-      >
-        <div>
-          <p class="mb-4 text-[10px] tracking-[0.2em] text-text-muted">
-            СВЯЗАТЬСЯ С НАМИ
-          </p>
-
-          <a
-            href="tel:+70000000000"
-            class="text-lg transition-colors hover:text-accent"
-          >
-            +7 (000) 000-00-00
-          </a>
-        </div>
-
-        <div>
-          <p class="mb-4 text-[10px] tracking-[0.2em] text-text-muted">
-            ЭЛЕКТРОННАЯ ПОЧТА
-          </p>
-
-          <a
-            href="mailto:info@example.com"
-            class="text-lg transition-colors hover:text-accent"
-          >
-            info@example.com
-          </a>
-        </div>
-
-        <div>
-          <p class="mb-4 text-[10px] tracking-[0.2em] text-text-muted">
-            МЫ В СОЦСЕТЯХ
-          </p>
-
-          <div class="flex flex-wrap gap-5">
-            <a
-              v-for="social in socialLinks"
-              :key="social.label"
-              :href="social.href"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-sm text-text-muted transition-colors hover:text-accent"
-            >
-              {{ social.label }} 
-            </a>
-          </div>
-        </div>
-      </div>
-
       <!-- Bottom -->
       <div
         class="flex flex-col justify-between gap-5 border-t border-border py-6 sm:flex-row sm:items-center"
@@ -113,16 +63,7 @@ const socialLinks = [
           © {{ currentYear }} BMS. Все права защищены.
         </p>
 
-        <div class="flex flex-wrap gap-x-6 gap-y-3">
-          <a
-            href="/privacy"
-            class="text-xs text-text-muted transition-colors hover:text-accent"
-          >
-            Политика конфиденциальности
-          </a>
 
-          
-        </div>
       </div>
     </div>
   </footer>

@@ -7,16 +7,17 @@ const heroImage = '/images/hero-poster.jpeg'
 <template>
   <section
     id="home"
-    class="relative flex min-h-[100svh] items-center overflow-hidden bg-bg-main"
+    class="relative flex min-h-[100svh] items-center overflow-hidden bg-bg-main bg-cover bg-center"
+    :style="{ backgroundImage: `url(${heroImage})` }"
   >
     <!-- Background video -->
     <video
-      class="absolute inset-0 h-full w-full object-cover"
+      class="hero-video absolute inset-0 h-full w-full object-cover"
       autoplay
       muted
       loop
       playsinline
-      preload="metadata"
+      preload="none"
       :poster="heroImage"
       aria-hidden="true"
     >
@@ -70,8 +71,7 @@ const heroImage = '/images/hero-poster.jpeg'
         <!-- CTA -->
         <a
           href="#contacts"
-          $class="group mt-10 inline-flex items-center gap-8 bg-lime-300 px-7 py-4 text-sm font-semibold text-slate-950 transition-colors duration-300 hover:bg-lime-200"
-          class="mt-10 inline-flex rounded-md bg-accent px-6 py-3 text-sm font-medium text-bg transition-colors hover:bg-[#c5aa7d]"
+          class="mt-10 inline-flex rounded-md bg-accent px-6 py-3 text-sm font-semibold text-bg-deep transition-colors hover:bg-[#c5aa7d]"
           >
           Обсудить проект
         </a>

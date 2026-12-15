@@ -10,11 +10,14 @@ const form = ref({
 })
 
 const isSubmitted = ref(false)
+const copied = ref(false)
+const draft = computed(() => `Имя: ${form.value.name}\nТелефон: ${form.value.phone}\nEmail: ${form.value.email}\nПроект: ${form.value.message}`)
 
 function submitForm() {
-  // Здесь подключим отправку на backend или в Telegram
-  console.log('Заявка:', form.value)
   isSubmitted.value = true
+}
+async function copyDraft() {
+  try { await navigator.clipboard.writeText(draft.value); copied.value = true } catch { copied.value = false }
 }
 </script>
 
@@ -53,37 +56,13 @@ function submitForm() {
         <!-- Contacts -->
         <div class="flex flex-col justify-between">
           <div>
-            <p class="mb-8 text-xs tracking-[0.2em] text-[#77786f]">
+            <p class="mb-8 text-xs tracking-[0.2em] text-text-muted">
               КОНТАКТНАЯ ИНФОРМАЦИЯ
             </p>
 
             <div class="space-y-8">
               <div>
-                <p class="mb-2 text-sm text-[#77786f]">
-                  Телефон
-                </p>
-                <a
-                  href="tel:+70000000000"
-                  class="text-xl text-text transition hover:text-accent sm:text-2xl"
-                >
-                  +7 (000) 000-00-00
-                </a>
-              </div>
-
-              <div>
-                <p class="mb-2 text-sm text-[#77786f]">
-                  Электронная почта
-                </p>
-                <a
-                  href="mailto:info@example.com"
-                  class="text-xl text-text transition hover:text-accent sm:text-2xl"
-                >
-                  info@example.com
-                </a>
-              </div>
-
-              <div>
-                <p class="mb-2 text-sm text-[#77786f]">
+                <p class="mb-2 text-sm text-text-muted">
                   График работы
                 </p>
                 <p class="text-base text-text">
@@ -93,33 +72,12 @@ function submitForm() {
             </div>
           </div>
 
-          <!-- Social links -->
-          <div class="mt-14">
-            <p class="mb-5 text-xs tracking-[0.2em] text-[#77786f]">
-              МЫ В СОЦСЕТЯХ
-            </p>
 
-            <div class="flex flex-wrap gap-3">
-              <a
-                href="#"
-                class="rounded-full  border-[#30312c] px-5 py-3 text-sm text-text-muted transition hover:border-accent hover:text-accent"
-              >
-                Telegram
-              </a>
-
-              <a
-                href="#"
-                class="rounded-full  border-[#30312c] px-5 py-3 text-sm text-text-muted transition hover:border-accent hover:text-accent"
-              >
-                WhatsApp
-              </a>
-            </div>
-          </div>
         </div>
 
         <!-- Form -->
         <div class="border-t border-[#30312c] pt-8 lg:border-t-0 lg:pt-0">
-          <p class="mb-8 text-xs tracking-[0.2em] text-[#77786f]">
+          <p class="mb-8 text-xs tracking-[0.2em] text-text-muted">
             РАССКАЖИТЕ О СВОЁМ ПРОЕКТЕ
           </p>
 
@@ -143,7 +101,7 @@ function submitForm() {
                   type="text"
                   required
                   placeholder="Как к вам обращаться?"
-                  class="w-full border-b border-border bg-transparent py-3 text-text outline-none transition placeholder:text-[#77786f] focus:border-accent"
+                  class="w-full border-b border-border bg-transparent py-3 text-text outline-none transition placeholder:text-text-muted focus:border-accent"
                 />
               </div>
 
@@ -161,7 +119,7 @@ function submitForm() {
                   type="tel"
                   required
                   placeholder="+7 (___) ___-__-__"
-                  class="w-full border-b border-border bg-transparent py-3 text-text outline-none transition placeholder:text-[#77786f] focus:border-accent"
+                  class="w-full border-b border-border bg-transparent py-3 text-text outline-none transition placeholder:text-text-muted focus:border-accent"
                 />
               </div>
             </div>
@@ -179,7 +137,7 @@ function submitForm() {
                 v-model="form.email"
                 type="email"
                 placeholder="name@example.com"
-                class="w-full border-b border-border bg-transparent py-3 text-text outline-none transition placeholder:text-[#77786f] focus:border-accent"
+                class="w-full border-b border-border bg-transparent py-3 text-text outline-none transition placeholder:text-text-muted focus:border-accent"
               />
             </div>
 
@@ -196,23 +154,22 @@ function submitForm() {
                 v-model="form.message"
                 rows="3"
                 placeholder="Что вы хотите автоматизировать?"
-                class="w-full resize-none border-b border-border bg-transparent py-3 text-text outline-none transition placeholder:text-[#77786f] focus:border-accent"
+                class="w-full resize-none border-b border-border bg-transparent py-3 text-text outline-none transition placeholder:text-text-muted focus:border-accent"
               />
             </div>
 
             <div
               class="flex flex-col justify-between gap-6 pt-3 sm:flex-row sm:items-center"
             >
-              <p class="max-w-xs text-xs leading-relaxed text-[#77786f]">
-                Нажимая кнопку, вы соглашаетесь на обработку персональных
-                данных.
+              <p class="max-w-xs text-xs leading-relaxed text-text-muted">
+                Данные останутся в браузере до копирования заявки.
               </p>
 
               <button
                 type="submit"
-                class="rounded-md bg-accent px-6 py-3 text-sm font-medium text-bg transition-colors hover:bg-[#c5aa7d] md:inline-flex"
+                class="rounded-md bg-accent px-6 py-3 text-sm font-medium text-bg-deep transition-colors hover:bg-[#c5aa7d] md:inline-flex"
               >
-                Отправить заявку
+                Подготовить заявку
 
               </button>
             </div>
@@ -226,12 +183,15 @@ function submitForm() {
 
 
             <h3 class="text-3xl font-medium text-text">
-              Спасибо за обращение!
+              Заявка подготовлена
             </h3>
 
             <p class="mt-4 max-w-md text-sm leading-relaxed text-text-muted">
-              Ваша заявка подготовлена. Скоро мы свяжемся с вами.
+              Скопируйте текст заявки для отправки удобным способом.
             </p>
+            <textarea :value="draft" readonly aria-label="Текст заявки" rows="5" class="mt-4 w-full rounded-md border border-border bg-card p-3 text-text" />
+            <button type="button" class="mt-4 rounded-md bg-accent px-5 py-3 font-semibold text-bg-deep" @click="copyDraft">{{ copied ? 'Скопировано' : 'Скопировать заявку' }}</button>
+            <button type="button" class="mt-3 py-2 text-sm text-text-muted underline" @click="isSubmitted = false; copied = false">Редактировать</button>
           </div>
         </div>
       </div>

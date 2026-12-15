@@ -113,8 +113,8 @@ const steps = [
     description:
       'Обсуждаем ваш образ жизни, пожелания и особенности пространства.',
     image:
-      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85',
-    imageAlt: 'Дизайн-проект современного умного дома',
+      '/images/hero-poster.jpeg',
+    imageAlt: '',
     imageCaption: 'Дизайн-проект умного дома',
     shortDescription: 'Знакомимся с вашим пространством.',
   },
@@ -125,9 +125,9 @@ const steps = [
     description:
       'Подбираем устройства и создаём понятный план с точной сметой.',
     image:
-      'https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=85',
-    imageAlt: 'Инженерное проектирование',
-    imageCaption: 'Инженерная проработка',
+      '/images/solutions/infrastructure.jpeg',
+    imageAlt: '',
+    imageCaption: 'Инженерные системы',
     shortDescription: 'Продумываем каждую деталь.',
   },
   {
@@ -137,9 +137,9 @@ const steps = [
     description:
       'Устанавливаем систему и объединяем всё в удобные сценарии.',
     image:
-      'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=85',
-    imageAlt: 'Монтаж инженерных систем',
-    imageCaption: 'Реализация проекта',
+      '/images/solutions/multimedia.jpg',
+    imageAlt: '',
+    imageCaption: 'Оборудование',
     shortDescription: 'Превращаем проект в реальность.',
   },
   {
@@ -149,8 +149,8 @@ const steps = [
     description:
       'Показываем, как всё работает, и остаёмся на связи.',
     image:
-      'https://images.unsplash.com/photo-1558008258-3256797b43f3?auto=format&fit=crop&w=900&q=85',
-    imageAlt: 'Управление умным домом',
+      '/images/solutions/smarthome.jpeg',
+    imageAlt: '',
     imageCaption: 'Ваш дом готов',
     shortDescription: 'Наслаждайтесь комфортом.',
   },
