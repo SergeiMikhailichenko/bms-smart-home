@@ -5,30 +5,152 @@ import { ref, onMounted, onUnmounted } from 'vue'
 interface Certificate {
   title: string
   organization: string
-  year: string
+  year?: string
   image: string
 }
 
 const certificates: Certificate[] = [
   {
-    title: 'Сертификат специалиста',
-    organization: 'Профессиональная квалификация',
-    year: '2024',
-    image: '/images/certificates/certificate-1.jpg',
+    title: 'Партнёр KNX',
+    organization: 'KNX Association',
+    year: '2017',
+    image: '/images/certificates/certificate-01.webp',
   },
   {
-    title: 'Сертификат о прохождении обучения',
-    organization: 'Повышение квалификации',
-    year: '2023',
-    image: '/images/certificates/certificate-2.jpg',
+    title: 'Партнёр KNX',
+    organization: 'KNX Association',
+    year: '2022',
+    image: '/images/certificates/certificate-02.webp',
   },
   {
-    title: 'Сертификат партнёра',
-    organization: 'Оборудование и технологии',
-    year: '2023',
-    image: '/images/certificates/certificate-3.jpg',
+    title: 'Семинар для проектировщиков систем автоматизации',
+    organization: 'Beckhoff',
+    year: '2017',
+    image: '/images/certificates/certificate-03.webp',
   },
-
+  {
+    title: 'Основы программирования Crestron (CTI-P101)',
+    organization: 'Crestron Technical Institute',
+    year: '2019',
+    image: '/images/certificates/certificate-04.webp',
+  },
+  {
+    title: 'InFusion Certification Training',
+    organization: 'Vantage',
+    year: '2011',
+    image: '/images/certificates/certificate-05.webp',
+  },
+  {
+    title: 'Инженер-технолог в области аудио- и видеотехнологий',
+    organization: 'InfoComm International',
+    year: '2014',
+    image: '/images/certificates/certificate-06.webp',
+  },
+  {
+    title: 'Специалист по автоматизации и видеонаблюдению',
+    organization: 'Университет звука А.Т. Трейд',
+    image: '/images/certificates/certificate-07.webp',
+  },
+  {
+    title: 'Конференц-системы и системы оповещения TOA',
+    organization: 'АВС Электроникс',
+    year: '2016',
+    image: '/images/certificates/certificate-08.webp',
+  },
+  {
+    title: 'Специалист по домашнему кинотеатру',
+    organization: 'Университет звука А.Т. Трейд',
+    year: '2022',
+    image: '/images/certificates/certificate-09.webp',
+  },
+  {
+    title: 'Проектирование систем управления зданиями SmartStruxure',
+    organization: 'Schneider Electric',
+    year: '2016',
+    image: '/images/certificates/certificate-10.webp',
+  },
+  {
+    title: 'KNX. Продукты и решения. Базовый курс',
+    organization: 'Schneider Electric',
+    year: '2015',
+    image: '/images/certificates/certificate-11.webp',
+  },
+  {
+    title: 'Курс по системе Buspro',
+    organization: 'HDL',
+    year: '2020',
+    image: '/images/certificates/certificate-12.webp',
+  },
+  {
+    title: 'Влияние кабелей и аксессуаров на Hi-Fi-системы',
+    organization: 'Nordost',
+    image: '/images/certificates/certificate-13.webp',
+  },
+  {
+    title: 'Vantage Advanced Training',
+    organization: 'ANS Group',
+    year: '2015',
+    image: '/images/certificates/certificate-14.webp',
+  },
+  {
+    title: 'Vantage Advanced Training',
+    organization: 'ANS Group',
+    year: '2015',
+    image: '/images/certificates/certificate-15.webp',
+  },
+  {
+    title: 'Обучение по продукции Berker',
+    organization: 'Беркер Рус',
+    image: '/images/certificates/certificate-16.webp',
+  },
+  {
+    title: 'Основы AV-технологий',
+    organization: 'InfoComm International',
+    year: '2014',
+    image: '/images/certificates/certificate-17.webp',
+  },
+  {
+    title: 'Программирование мультирум-систем RTI, уровень IV',
+    organization: 'Advanced Control University',
+    year: '2014',
+    image: '/images/certificates/certificate-18.webp',
+  },
+  {
+    title: 'Программирование мультирум-систем RTI, уровень IV',
+    organization: 'Advanced Control University',
+    year: '2014',
+    image: '/images/certificates/certificate-19.webp',
+  },
+  {
+    title: 'Технический семинар My Home',
+    organization: 'Legrand',
+    year: '2016',
+    image: '/images/certificates/certificate-20.webp',
+  },
+  {
+    title: 'Pre-Programming Part 1 (PMG1-PRE)',
+    organization: 'Crestron Technical Institute',
+    year: '2019',
+    image: '/images/certificates/certificate-21.webp',
+  },
+  {
+    title: 'Crestron Technician Fundamentals (CTI-CTF)',
+    organization: 'Crestron Technical Institute',
+    year: '2019',
+    image: '/images/certificates/certificate-22.webp',
+  },
+  {
+    title: 'DM Certified Designer — 4K (DMC-D-4K)',
+    organization: 'Crestron Technical Institute',
+    year: '2020',
+    image: '/images/certificates/certificate-23.webp',
+  },
+  {
+    title: 'Основы программирования Crestron (CTI-P101)',
+    organization: 'Crestron Technical Institute',
+    year: '2019',
+    image: '/images/certificates/certificate-24.webp',
+  },
 ]
 
 const carousel = ref<HTMLElement | null>(null)
@@ -270,7 +392,7 @@ onUnmounted(() => {
               </p>
             </div>
 
-            <span class="shrink-0 pt-1 text-sm text-accent">
+            <span v-if="certificate.year" class="shrink-0 pt-1 text-sm text-accent">
               {{ certificate.year }}
             </span>
           </div>
@@ -360,8 +482,8 @@ onUnmounted(() => {
                 {{ selectedCertificate.title }}
               </p>
               <p class="mt-1 text-xs text-text-muted">
-                {{ selectedCertificate.organization }} ·
-                {{ selectedCertificate.year }}
+                {{ selectedCertificate.organization }}
+                <span v-if="selectedCertificate.year"> · {{ selectedCertificate.year }}</span>
               </p>
             </div>
           </div>

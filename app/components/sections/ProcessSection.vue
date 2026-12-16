@@ -115,7 +115,7 @@ const steps = [
     image:
       '/images/hero-poster.jpeg',
     imageAlt: '',
-    imageCaption: 'Дизайн-проект умного дома',
+    imageCaption: 'Дизайн-проект',
     shortDescription: 'Знакомимся с вашим пространством.',
   },
   {

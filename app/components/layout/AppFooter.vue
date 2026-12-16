@@ -8,7 +8,6 @@ const navigation = [
   { label: 'О нас', href: '#about' },
   { label: 'Этапы работы', href: '#process' },
   { label: 'Сертификаты', href: '#certificates' },
-  { label: 'Проекты', href: '#projects' },
   { label: 'Контакты', href: '#contacts' },
 ]
 

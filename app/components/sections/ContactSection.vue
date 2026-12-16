@@ -1,35 +1,12 @@
-
-<script setup lang="ts">
-import { ref } from 'vue'
-
-const form = ref({
-  name: '',
-  phone: '',
-  email: '',
-  message: '',
-})
-
-const isSubmitted = ref(false)
-const copied = ref(false)
-const draft = computed(() => `Имя: ${form.value.name}\nТелефон: ${form.value.phone}\nEmail: ${form.value.email}\nПроект: ${form.value.message}`)
-
-function submitForm() {
-  isSubmitted.value = true
-}
-async function copyDraft() {
-  try { await navigator.clipboard.writeText(draft.value); copied.value = true } catch { copied.value = false }
-}
-</script>
-
 <template>
   <section
     id="contacts"
-    class="relative overflow-hidden bg-bg-main py-20 sm:py-24 lg:py-32"
+    class="relative overflow-hidden bg-bg-deep py-20 sm:py-24 lg:py-32"
   >
-    <div class="relative mx-auto max-w-7xl px-5 sm:px-6">
-
-      <!-- Header -->
-      <div class="mb-16 max-w-4xl lg:mb-24">
+    <div
+      class="mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-6 lg:gap-16"
+    >
+      <div>
         <p class="mb-6 text-xs font-medium tracking-[0.25em] text-accent">
           МЫ НА СВЯЗИ
         </p>
@@ -50,150 +27,19 @@ async function copyDraft() {
         </p>
       </div>
 
-      <!-- Content -->
-      <div class="grid grid-cols-1 gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
-
-        <!-- Contacts -->
-        <div class="flex flex-col justify-between">
-          <div>
-            <p class="mb-8 text-xs tracking-[0.2em] text-text-muted">
-              КОНТАКТНАЯ ИНФОРМАЦИЯ
-            </p>
-
-            <div class="space-y-8">
-              <div>
-                <p class="mb-2 text-sm text-text-muted">
-                  График работы
-                </p>
-                <p class="text-base text-text">
-                  Пн — Пт, 10:00 — 19:00
-                </p>
-              </div>
-            </div>
-          </div>
-
-
-        </div>
-
-        <!-- Form -->
-        <div class="border-t border-[#30312c] pt-8 lg:border-t-0 lg:pt-0">
-          <p class="mb-8 text-xs tracking-[0.2em] text-text-muted">
-            РАССКАЖИТЕ О СВОЁМ ПРОЕКТЕ
-          </p>
-
-          <form
-            v-if="!isSubmitted"
-            class="space-y-7"
-            @submit.prevent="submitForm"
-          >
-            <div class="grid grid-cols-1 gap-7 sm:grid-cols-2">
-              <div>
-                <label
-                  for="contact-name"
-                  class="mb-3 block text-sm text-text-muted"
-                >
-                  Ваше имя *
-                </label>
-
-                <input
-                  id="contact-name"
-                  v-model="form.name"
-                  type="text"
-                  required
-                  placeholder="Как к вам обращаться?"
-                  class="w-full border-b border-border bg-transparent py-3 text-text outline-none transition placeholder:text-text-muted focus:border-accent"
-                />
-              </div>
-
-              <div>
-                <label
-                  for="contact-phone"
-                  class="mb-3 block text-sm text-text-muted"
-                >
-                  Телефон *
-                </label>
-
-                <input
-                  id="contact-phone"
-                  v-model="form.phone"
-                  type="tel"
-                  required
-                  placeholder="+7 (___) ___-__-__"
-                  class="w-full border-b border-border bg-transparent py-3 text-text outline-none transition placeholder:text-text-muted focus:border-accent"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label
-                for="contact-email"
-                class="mb-3 block text-sm text-text-muted"
-              >
-                Электронная почта
-              </label>
-
-              <input
-                id="contact-email"
-                v-model="form.email"
-                type="email"
-                placeholder="name@example.com"
-                class="w-full border-b border-border bg-transparent py-3 text-text outline-none transition placeholder:text-text-muted focus:border-accent"
-              />
-            </div>
-
-            <div>
-              <label
-                for="contact-message"
-                class="mb-3 block text-sm text-text-muted"
-              >
-                Расскажите о проекте
-              </label>
-
-              <textarea
-                id="contact-message"
-                v-model="form.message"
-                rows="3"
-                placeholder="Что вы хотите автоматизировать?"
-                class="w-full resize-none border-b border-border bg-transparent py-3 text-text outline-none transition placeholder:text-text-muted focus:border-accent"
-              />
-            </div>
-
-            <div
-              class="flex flex-col justify-between gap-6 pt-3 sm:flex-row sm:items-center"
-            >
-              <p class="max-w-xs text-xs leading-relaxed text-text-muted">
-                Данные останутся в браузере до копирования заявки.
-              </p>
-
-              <button
-                type="submit"
-                class="rounded-md bg-accent px-6 py-3 text-sm font-medium text-bg-deep transition-colors hover:bg-[#c5aa7d] md:inline-flex"
-              >
-                Подготовить заявку
-
-              </button>
-            </div>
-          </form>
-
-          <!-- Success state -->
-          <div
-            v-else
-            class="flex min-h-[350px] flex-col items-start justify-center"
-          >
-
-
-            <h3 class="text-3xl font-medium text-text">
-              Заявка подготовлена
-            </h3>
-
-            <p class="mt-4 max-w-md text-sm leading-relaxed text-text-muted">
-              Скопируйте текст заявки для отправки удобным способом.
-            </p>
-            <textarea :value="draft" readonly aria-label="Текст заявки" rows="5" class="mt-4 w-full rounded-md border border-border bg-card p-3 text-text" />
-            <button type="button" class="mt-4 rounded-md bg-accent px-5 py-3 font-semibold text-bg-deep" @click="copyDraft">{{ copied ? 'Скопировано' : 'Скопировать заявку' }}</button>
-            <button type="button" class="mt-3 py-2 text-sm text-text-muted underline" @click="isSubmitted = false; copied = false">Редактировать</button>
-          </div>
-        </div>
+      <div>
+        <a
+          :href="contactPhoneHref"
+          class="inline-flex min-h-11 items-center whitespace-nowrap text-[clamp(1.5rem,8vw,2.5rem)] font-medium tracking-tight text-text transition-colors hover:text-accent focus-visible:text-accent focus-visible:outline-offset-4"
+        >
+          {{ contactPhone }}
+        </a>
+        <address class="mt-2 text-base not-italic text-text">
+          Москва, Красная площадь, д. 1
+        </address>
+        <p class="mt-2 text-base text-text-muted">
+          Пн — Пт, 10:00 — 19:00
+        </p>
       </div>
     </div>
   </section>

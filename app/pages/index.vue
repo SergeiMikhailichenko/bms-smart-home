@@ -29,7 +29,7 @@ useSeoMeta({
     <ProcessSection />
     <CertificatesSection />
     <VendorsSection />
-    <ProjectsSection />
+    <!-- <ProjectsSection /> -->
     <ContactSection />
   </div>
 

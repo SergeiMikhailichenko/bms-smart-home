@@ -18,6 +18,8 @@ const vendors: Vendor[] = [
   { name: 'Studio Distribution' },
   { name: 'EN' },
   { name: 'JANUS' },
+  { name: 'Company1' },
+  { name: 'Company2' },
 ]
 </script>
 
@@ -66,7 +68,8 @@ const vendors: Vendor[] = [
           <span
             class="text-center text-xl font-semibold tracking-tight text-text-muted transition-all duration-500 group-hover:scale-105 group-hover:text-text sm:text-2xl"
             :class="{
-              'text-lg sm:text-xl': vendor.name === 'Studio Distribution',
+              // 'text-lg sm:text-xl': vendor.name === 'Studio Distribution',
+              'text-lg sm:text-xl': vendor.name.length > 8,
               'tracking-[0.12em]': ['AAT TRADE', 'DARSILY', 'FOCUS'].includes(vendor.name),
               'font-black': ['HD', 'WS', 'EN'].includes(vendor.name),
             }"
