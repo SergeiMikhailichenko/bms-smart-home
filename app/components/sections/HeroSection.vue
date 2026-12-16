@@ -1,38 +1,33 @@
 
 <script setup lang="ts">
-const heroVideo = '/videos/hero.mp4'
-const heroImage = '/images/hero-poster.jpeg'
+const heroVideo = '/videos/hero-forest-fixed.mp4'
+const heroImage = '/images/hero-forest.jpg'
 </script>
 
 <template>
   <section
     id="home"
-    class="relative flex min-h-[100svh] items-center overflow-hidden bg-bg-main bg-cover bg-center"
-    :style="{ backgroundImage: `url(${heroImage})` }"
+    class="relative flex min-h-[100svh] items-center overflow-hidden bg-bg-main"
   >
-    <!-- Background video -->
-    <video
-      class="hero-video absolute inset-0 h-full w-full object-cover"
-      autoplay
-      muted
-      loop
-      playsinline
-      preload="none"
-      :poster="heroImage"
-      aria-hidden="true"
+    <div class="hero-media"
+      :style="{ backgroundImage: `url(${heroImage})` }"
     >
-      <source :src="heroVideo" type="video/mp4" />
-    </video>
+      <!-- Background video -->
+      <video
+        class="hero-video h-full w-full object-cover object-[74%_center]"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="none"
+        :poster="heroImage"
+        aria-hidden="true"
+      >
+        <source :src="heroVideo" type="video/mp4" />
+      </video>
+    </div>
 
-    <!-- Dark overlay -->
-    <div
-      class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/50 to-black/40"
-    />
-
-    <!-- Additional bottom gradient -->
-    <div
-      class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/90"
-    />
+    <div class="hero-shade absolute inset-0" aria-hidden="true" />
 
     <!-- Content -->
     <div
@@ -42,7 +37,7 @@ const heroImage = '/images/hero-poster.jpeg'
 
         <!-- Eyebrow -->
         <p
-          class="mb-8 text-xs font-medium uppercase tracking-[0.2em] text-accent md:text-sm md:tracking-[0.3em]"
+          class="mb-8 text-xs font-medium uppercase tracking-[0.2em] text-[#dfc18d] md:text-sm md:tracking-[0.3em]"
         >
           Умный дом · Инфраструктура · Мультимедиа · Мониторинг
         </p>
@@ -51,7 +46,7 @@ const heroImage = '/images/hero-poster.jpeg'
         <h1
           class="text-4xl font-medium leading-[1.1] tracking-tight text-text sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl"
         >
-          <span class="font-light italic text-accent">
+          <span class="font-light italic text-[#dfc18d]">
             Инженерная мысль
           </span>
 
@@ -62,7 +57,7 @@ const heroImage = '/images/hero-poster.jpeg'
 
         <!-- Description -->
         <p
-          class="mt-8 max-w-xl text-base leading-relaxed text-text-muted md:text-lg"
+          class="mt-8 max-w-xl text-base leading-relaxed text-[#dedcd4] md:text-lg"
         >
           Продуманная автоматизация и безопасность,
           созданные вокруг вашего ритма жизни.
@@ -80,3 +75,25 @@ const heroImage = '/images/hero-poster.jpeg'
     </div>
   </section>
 </template>
+
+<style scoped>
+.hero-media {
+  position: absolute;
+  inset: 0;
+  background: 74% center / cover no-repeat;
+}
+
+.hero-shade {
+  background:
+    linear-gradient(to bottom, rgb(0 0 0 / 65%), transparent 32% 65%, rgb(0 0 0 / 55%)),
+    linear-gradient(to right, rgb(0 0 0 / 77%), rgb(0 0 0 / 68%));
+}
+
+@media (min-aspect-ratio: 4/3) and (min-width: 1024px) {
+  .hero-shade {
+    background:
+      linear-gradient(to bottom, rgb(0 0 0 / 70%), transparent 33% 68%, rgb(0 0 0 / 52%)),
+      linear-gradient(to right, rgb(0 0 0 / 76%), rgb(0 0 0 / 66%) 63%, rgb(0 0 0 / 12%) 84%);
+  }
+}
+</style>
